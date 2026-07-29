@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> - Online Banking</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: #004481;
+        color: white;
+        padding: 15px;
+        text-align: center;
+    }
+    .container {
+        max-width: 400px;
+        margin: 50px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+        color: #004481;
+    }
+    input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #004481;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0066cc;
+    }
+    .balance {
+        text-align: center;
+        font-size: 1.5em;
+        color: #333;
+        margin-top: 20px;
+    }
+    .logout {
+        margin-top: 20px;
+        background-color: #cc0000;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1> HSBC OFF-SHORE BANK</h1>
+</header>
+    <title>SecureBank Demo Portal</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #334155;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .hidden { display: none !important; }
+        h2 { color: var(--primary); margin-top: 0; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.375rem; }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+        button:hover { opacity: 0.9; }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary), #1e293b);
+            color: white;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+        }
+        .balance-amount { font-size: 1.8rem; font-weight: 700; margin-top: 0.25rem; }
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+        .btn-send { background: var(--danger); }
+        .btn-receive { background: var(--success); }
+        .btn-logout { background: #64748b; font-size: 0.8rem; padding: 0.4rem 0.8rem; width: auto; margin: 0; }
+        .history-list { list-style: none; padding: 0; margin: 0; max-height: 140px; overflow-y: auto; font-size: 0.85rem; }
+        .history-list li { padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
+        .error-msg { color: var(--danger); font-size: 0.8rem; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LOGIN SECTION -->
+        <div id="loginSection">
+            <h2>Sign In</h2>
+            <p style="font-size: 0.85rem; color: #64748b;">HSBC OFF-SHORE UK credentials: <strong>Florenceantero</strong> / <strong></strong></p>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button onclick="handleLogin()">Log In</button>
+            <div id="loginError" class="error-msg"></div>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboardSection" class="hidden">
+            <div class="dashboard-header">
+                <h2>Welcome, Florence</h2>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+            
+            <div class="balance-card">
+                <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em;">Available Balance</div>
+                <div class="balance-amount" id="accountBalance">$309,500.75</div>
+            </div>
+
+            <div class="action-grid">
+                <button class="btn-send" onclick="openModal('send')">Send Money</button>
+                <button class="btn-receive" onclick="openModal('receive')">Receive Funds</button>
+            </div>
+
+            <h4 style="margin: 0.75rem 0 0.35rem 0; font-size: 0.9rem;">Recent Activity</h4>
+            <ul class="history-list" id="transactionHistory">
+                <li><span>Initial Deposit</span> <span style="color: var(--success);">+$309,500.75</span></li>
+            </ul>
+        </div>
+
+        <!-- TRANSACTION MODAL / BOX -->
+        <div id="transactionSection" class="hidden" style="margin-top: 1rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
+            <h3 id="modalTitle" style="font-size: 1rem; margin-top: 0;">Send Money</h3>
+            <div class="form-group">
+                <label id="targetLabel">Recipient Name / ID</label>
+                 <label id="targetLabel">Account No / ID</label>
+                <input type="text" id="txTarget" placeholder="Account Name">
+            </div>
+            <div class="form-group">
+                <label>Amount ($)</label>
+                <input type="number" id="txAmount" placeholder="0.00">
+            </div>
+            <button id="modalActionBtn" onclick="processTransaction()">Confirm Transfer</button>
+            <button style="background: #cbd5e1; color: var(--text);" onclick="closeModal()">Cancel</button>
+            <div id="txError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <script>
+        let balance = 309500.75;
+        let currentMode = 'send';
+
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if (user === 'Florenceantero11' && pass === 'Antero11') {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('dashboardSection').classList.remove('hidden');
+                document.getElementById('loginError').innerText = '';
+            } else {
+                document.getElementById('loginError').innerText = 'Invalid username or password.';
+            }
+        }
+
+        function handleLogout() {
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('transactionSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function openModal(mode) {
+            currentMode = mode;
+            document.getElementById('transactionSection').classList.remove('hidden');
+            const title = document.getElementById('modalTitle');
+            const btn = document.getElementById('modalActionBtn');
+            const label = document.getElementById('targetLabel');
+
+            if (mode === 'send') {
+                title.innerText = 'Send Money';
+                label.innerText = 'Recipient Username/IBAN';
+                btn.innerText = 'Confirm Transfer';
+                btn.className = 'btn-send';
+            } else {
+                title.innerText = 'Receive Funds';
+                label.innerText = 'Sender Source';
+                btn.innerText = 'Request Deposit';
+                btn.className = 'btn-receive';
+            }
+            document.getElementById('txTarget').value = '';
+            document.getElementById('txAmount').value = '';
+            document.getElementById('txError').innerText = '';
+        }
+
+        function closeModal() {
+            document.getElementById('transactionSection').classList.add('hidden');
+        }
+
+        function processTransaction() {
+            const target = document.getElementById('txTarget').value;
+            const amount = parseFloat(document.getElementById('txAmount').value);
+            const errDiv = document.getElementById('txError');
+
+            if (!target || isNaN(amount) || amount <= 0) {
+                errDiv.innerText = 'Please provide valid entries.';
+                return;
+            }
+
+            if (currentMode === 'send') {
+                if (amount > balance) {
+                    errDiv.innerText = 'Insufficient account balance.';
+                    return;
+                }
+                balance -= amount;
+                addHistory(`Sent to ${target}`, `-$${amount.toFixed(2)}`, 'var(--danger)');
+            } else {
+                balance += amount;
+                addHistory(`Received from ${target}`, `+$${amount.toFixed(2)}`, 'var(--success)');
+            }
+
+            document.getElementById('accountBalance').innerText = `$${balance.toFixed(2)}`;
+            closeModal();
+        }
+
+        function addHistory(desc, amtStr, color) {
+            const list = document.getElementById('transactionHistory');
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${desc}</span> <span style="color: ${color};">${amtStr}</span>`;
+            list.prepend(li);
+        }
+    </script>
+</body>
+</script>
+
+</body>
+</html>
